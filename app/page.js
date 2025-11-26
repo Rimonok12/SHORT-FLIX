@@ -7,7 +7,6 @@ export default function Home() {
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState('');
 
-  // LOAD SHORTS
   const loadShorts = async (term = '') => {
     const res = await fetch(`/api/shorts${term ? `?search=${term}` : ''}`);
     const data = await res.json();
@@ -15,24 +14,20 @@ export default function Home() {
     setSelected(data[0] || null);
   };
 
-  // INITIAL LOAD
   useEffect(() => {
     Promise.resolve().then(() => loadShorts());
   }, []);
 
-  // AUTOPLAY SELECTED
   useEffect(() => {
     const v = document.getElementById('selectedVideo');
     v?.play().catch(() => {});
   }, [selected]);
 
-  // SEARCH
   const handleSearch = (value) => {
     setSearch(value);
     loadShorts(value);
   };
 
-  // POST NEW VIDEO
   const handleAddShort = async (e) => {
     e.preventDefault();
     const form = new FormData(e.target);
@@ -55,10 +50,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen p-4 md:p-6 max-w-6xl mx-auto">
-      {/* HEADER */}
       <h1 className="app-title mb-8 text-center">ShortFlix 🎬</h1>
 
-      {/* SEARCH BAR */}
       <input
         className="w-full p-3 mb-8 rounded-xl bg-neutral-900 border border-neutral-700 
                    focus:ring focus:ring-[--accent-red] outline-none"
@@ -67,7 +60,6 @@ export default function Home() {
         onChange={(e) => handleSearch(e.target.value)}
       />
 
-      {/* SELECTED PLAYER */}
       {selected && (
         <div className="flex flex-col items-center gap-4 mb-12">
           <div className="player-wrapper w-full">
@@ -93,7 +85,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* GRID */}
       <h3 className="text-xl font-semibold mb-4">Explore Shorts</h3>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
@@ -117,9 +108,8 @@ export default function Home() {
         ))}
       </div>
 
-      {/* POST FORM */}
       <h3 className="text-xl font-semibold mt-12 mb-4">
-        Add New Short (POST Demo)
+        Add New Short -[Local Storage]
       </h3>
 
       <form
