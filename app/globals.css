@@ -1,26 +1,91 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
+/* GLOBAL THEME VARIABLES */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0c0c0c;
+  --fg: #f5f5f5;
+  --accent-red: #ff1f4b;
+  --accent-dark: #1a1a1a;
+  --accent-ash: #2b2b2b;
+  --card-bg: #151515;
+  --radius: 1.2rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* BODY */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* GRADIENT TITLE */
+.app-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent-red), #ff6584);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CARD (Grid Card) */
+.shorts-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-ash);
+  overflow: hidden;
+  transition: 0.25s ease-in-out;
+}
+
+.shorts-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-red);
+  box-shadow: 0 8px 25px rgba(255, 30, 70, 0.25);
+}
+
+/* Shorts aspect ratio */
+.shorts-ratio {
+  aspect-ratio: 9/16;
+  width: 100%;
+}
+
+/* Shorts video */
+.shorts-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Selected Player */
+.player-wrapper {
+  width: 100%;
+  max-width: 430px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--accent-red);
+  box-shadow: 0 0 22px rgba(255, 30, 70, 0.4);
+}
+
+/* Tag Chip */
+.tag-chip {
+  background: var(--accent-dark);
+  border: 1px solid var(--accent-ash);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+/* BUTTON - Red to Ash gradient */
+.btn-gradient {
+  background: linear-gradient(90deg, var(--accent-red), #3a3a3a, #0e0e0e);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  transition: 0.2s ease-in-out;
+}
+
+.btn-gradient:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
 }
